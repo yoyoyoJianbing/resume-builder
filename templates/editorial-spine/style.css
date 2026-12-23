@@ -1,0 +1,346 @@
+/*
+ * Template: editorial-spine (Modern Monochrome Editorial Monograph)
+ * 3px top architectural spine, crisp 1px chapter rules, subtle #F5F5F5 outcome strip.
+ */
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F5F5;
+  --ink: #111111;
+  --body: #262626;
+  --secondary: #525252;
+  --muted: #737373;
+  --rule: #E5E5E5;
+  --rule-dark: #111111;
+  --text-heading: 12.5px;
+  --text-body: 11.3px;
+  --text-sm: 10.6px;
+}
+
+@page {
+  size: A4;
+  margin: 9.5mm 13mm 9.5mm 13mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--body);
+  background: var(--bg);
+  font-size: var(--text-body);
+  line-height: 16.3px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media screen {
+  body {
+    background: #EDEDED;
+    padding: 28px 0;
+  }
+  .page-container {
+    width: 210mm;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 9.5mm 13mm;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.07);
+  }
+}
+
+@media print {
+  .page-container {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+/* Editorial masthead with 3px dark ink spine */
+.header {
+  border-top: 3px solid var(--rule-dark);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.header.no-avatar {
+  grid-template-columns: 1fr;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.name {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  line-height: 32px;
+}
+
+.role-target {
+  font-size: 12px;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+.meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+}
+
+.meta-line {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-sep {
+  display: none;
+}
+
+.avatar-box {
+  width: 52px;
+  height: 66px;
+  overflow: hidden;
+  border: 1px solid #D4D4D4;
+  background: var(--surface);
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(25%) contrast(1.04);
+}
+
+/* Chapter-style sections */
+.section {
+  border-top: 1px solid var(--rule-dark);
+  padding-top: 6px;
+  margin-bottom: 9px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  margin-bottom: 5px;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.section-title {
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+  line-height: 16px;
+}
+
+.section-rule {
+  display: none;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+ol.clean-list {
+  list-style: none;
+  counter-reset: item;
+}
+
+ol.clean-list > li {
+  counter-increment: item;
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 2px;
+}
+
+ol.clean-list > li:last-child {
+  margin-bottom: 0;
+}
+
+ol.clean-list > li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Ruled horizontal skill matrix */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+.skill-cat, .skill-val {
+  padding: 2.5px 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.skill-cat:nth-last-child(2), .skill-val:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-cat {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Experience & Projects */
+.exp-item {
+  margin-bottom: 5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.exp-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-header, .edu-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 1.5px;
+}
+
+.edu-row {
+  margin-bottom: 0;
+}
+
+.item-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.item-title {
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.item-divider {
+  display: none;
+}
+
+.item-sub {
+  font-size: var(--text-sm);
+  color: var(--secondary);
+}
+
+.item-link {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+
+.item-date {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.project-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.page2-start {
+  page-break-before: always;
+  break-before: page;
+  border-top: 3px solid var(--rule-dark);
+  padding-top: 9px;
+}
+
+.page2-item {
+  margin-bottom: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.page2-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.project-meta-row {
+  color: var(--secondary);
+  margin-bottom: 2px;
+}
+
+.tech-stack {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: 3.5px;
+}
+
+.label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Signature quiet monochrome outcome strip */
+.project-outcome {
+  margin-top: 4px;
+  padding: 3.5px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.edu-section {
+  margin-top: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

@@ -1,0 +1,8 @@
+{
+  "id": "swiss-mono",
+  "name": "瑞士极简黑白单栏风",
+  "description": "Calibrated Zinc monochrome editorial resume with uniform 1px dual-color section rules, 2-column CSS Grid skills, monospace dates/indices, and clean 2-page A4 print rhythm.",
+  "layout": "single-flow",
+  "defaultPageTarget": 2,
+  "tags": ["minimal", "monochrome", "swiss", "tech", "print-ready"]
+}

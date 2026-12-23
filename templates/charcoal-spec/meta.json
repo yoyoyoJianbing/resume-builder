@@ -1,0 +1,8 @@
+{
+  "id": "charcoal-spec",
+  "name": "深炭页眉工程极简风",
+  "description": "Linear/Vercel-inspired monochrome spec resume with a compact #18181B charcoal masthead band, geometric square section markers, page-2 running header, and crisp tinted outcome blocks.",
+  "layout": "paged-spec",
+  "defaultPageTarget": 2,
+  "tags": ["minimal", "monochrome", "engineering", "dark-header", "print-ready"]
+}

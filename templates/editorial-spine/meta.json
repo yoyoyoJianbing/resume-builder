@@ -1,0 +1,8 @@
+{
+  "id": "editorial-spine",
+  "name": "现代黑白刊物风",
+  "description": "High-contrast editorial monograph layout with a 3px charcoal top spine, chapter top rules, ruled skills table, subtly desaturated portrait, and tinted outcome strips.",
+  "layout": "single-flow",
+  "defaultPageTarget": 2,
+  "tags": ["minimal", "monochrome", "editorial", "high-contrast", "print-ready"]
+}

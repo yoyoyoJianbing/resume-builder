@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 152" width="120" height="152">
+  <rect width="120" height="152" fill="#F4F4F5"/>
+  <circle cx="60" cy="54" r="24" fill="#D4D4D8"/>
+  <path d="M20 138c0-25 18-40 40-40s40 15 40 40" fill="#D4D4D8"/>
+  <text x="60" y="146" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9" fill="#71717A" letter-spacing="1">PHOTO</text>
+</svg>

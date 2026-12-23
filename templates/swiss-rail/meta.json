@@ -1,0 +1,8 @@
+{
+  "id": "swiss-rail",
+  "name": "瑞士左栏索引风",
+  "description": "Asymmetric Swiss margin grid with a quiet left section rail, double-hairline masthead rule, and razor-aligned right content column.",
+  "layout": "swiss-rail",
+  "defaultPageTarget": 2,
+  "tags": ["minimal", "monochrome", "swiss", "two-column-rail", "print-ready"]
+}

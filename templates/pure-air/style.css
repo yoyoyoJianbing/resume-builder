@@ -1,0 +1,320 @@
+/*
+ * Template: pure-air (Pure Typographic Negative Space)
+ * Zero decorative lines, zero boxes, zero background tints — pure typography + air.
+ */
+
+@page {
+  size: A4;
+  margin: 11mm 15mm 10.5mm 15mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #27272A;
+  background: #FFFFFF;
+  font-size: 11.25px;
+  line-height: 16.5px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media screen {
+  body {
+    background: #F4F4F5;
+    padding: 28px 0;
+  }
+  .page-container {
+    width: 210mm;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 11mm 15mm;
+    box-shadow: 0 2px 24px rgba(24, 24, 27, 0.05);
+  }
+}
+
+@media print {
+  .page-container {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.mono {
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header — Lineless gallery calm */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 13px;
+}
+
+.header.no-avatar {
+  grid-template-columns: 1fr;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.name {
+  font-size: 29px;
+  font-weight: 600;
+  color: #18181B;
+  letter-spacing: 0.1em;
+  line-height: 32px;
+}
+
+.role-target {
+  font-size: 11.5px;
+  color: #71717A;
+  font-weight: 500;
+}
+
+.meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-line + .meta-contact::before {
+  content: "/";
+  color: #D4D4D8;
+  margin-right: 0;
+}
+
+.meta-line {
+  font-size: 10.8px;
+  color: #3F3F46;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-sep {
+  color: #D4D4D8;
+}
+
+.avatar-box {
+  width: 48px;
+  height: 60px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #E4E4E7;
+  background: #FAFAFA;
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Sections — Pure whitespace separation, wide-tracked headings */
+.section {
+  margin-bottom: 11px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  margin-bottom: 5px;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #71717A;
+  letter-spacing: 0.2em;
+  line-height: 15px;
+}
+
+.section-rule {
+  display: none;
+}
+
+strong {
+  font-weight: 600;
+  color: #18181B;
+}
+
+ol.clean-list {
+  list-style: none;
+  counter-reset: item;
+}
+
+ol.clean-list > li {
+  counter-increment: item;
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 2px;
+}
+
+ol.clean-list > li:last-child {
+  margin-bottom: 0;
+}
+
+ol.clean-list > li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-size: 10px;
+  color: #A1A1AA;
+}
+
+/* Skills — Airy aligned 2-column grid, zero rules */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  row-gap: 3px;
+  column-gap: 12px;
+  align-items: baseline;
+}
+
+.skill-cat {
+  font-size: 10.9px;
+  font-weight: 600;
+  color: #18181B;
+  white-space: nowrap;
+}
+
+.skill-val {
+  color: #3F3F46;
+}
+
+/* Experience & Projects */
+.exp-item {
+  margin-bottom: 5.5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.exp-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-header, .edu-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.edu-row {
+  margin-bottom: 0;
+}
+
+.item-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.item-title {
+  font-size: 12.1px;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.item-divider {
+  display: none;
+}
+
+.item-sub {
+  font-size: 10.9px;
+  color: #71717A;
+}
+
+.item-link {
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-size: 10px;
+  color: #52525B;
+  text-decoration: none;
+  border-bottom: 1px solid #D4D4D8;
+}
+
+.item-date {
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-size: 10px;
+  color: #A1A1AA;
+  white-space: nowrap;
+}
+
+.project-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.page2-start {
+  page-break-before: always;
+  break-before: page;
+}
+
+.page2-item {
+  margin-bottom: 13px;
+}
+
+.page2-item:last-child {
+  margin-bottom: 0;
+}
+
+.project-meta-row {
+  color: #52525B;
+  margin-bottom: 2px;
+}
+
+.tech-stack {
+  font-size: 10.7px;
+  color: #71717A;
+  margin-bottom: 3.5px;
+}
+
+.label {
+  color: #3F3F46;
+  font-weight: 600;
+}
+
+.project-outcome {
+  margin-top: 3.5px;
+  color: #18181B;
+}
+
+.edu-section {
+  margin-top: 15px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

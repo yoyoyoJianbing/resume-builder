@@ -1,0 +1,8 @@
+{
+  "id": "pure-air",
+  "name": "纯净负空间极简风",
+  "description": "Ultra-minimal lineless typography resume relying purely on generous negative space, wide-tracked calm headings, and calibrated Zinc contrast.",
+  "layout": "single-flow",
+  "defaultPageTarget": 2,
+  "tags": ["ultra-minimal", "monochrome", "lineless", "whitespace", "print-ready"]
+}

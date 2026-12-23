@@ -1,0 +1,378 @@
+/*
+ * Template: swiss-mono (Swiss Editorial Monochrome)
+ * Palette: Calibrated Zinc neutral scale (zero pure #000000, zero color accents).
+ * Stroke discipline: Exact integer 1px rules throughout to avoid PDF subpixel jitter.
+ */
+
+@page {
+  size: A4;
+  margin: 10mm 13mm 10mm 13mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #27272A;
+  background: #FFFFFF;
+  font-size: 11.4px;
+  line-height: 16.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media screen {
+  body {
+    background: #F4F4F5;
+    padding: 28px 0;
+  }
+  .page-container {
+    width: 210mm;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 10mm 13mm;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.06), 0 12px 32px rgba(24, 24, 27, 0.06);
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+  }
+  .page-container {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.mono {
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #18181B;
+}
+
+.header.no-avatar {
+  grid-template-columns: 1fr;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #18181B;
+  letter-spacing: 0.06em;
+  line-height: 31px;
+}
+
+.role-target {
+  font-size: 12px;
+  font-weight: 500;
+  color: #52525B;
+}
+
+.meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.meta-line {
+  font-size: 11.2px;
+  line-height: 15px;
+  color: #52525B;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.meta-contact {
+  font-size: 10.8px;
+  color: #3F3F46;
+  letter-spacing: 0.01em;
+}
+
+.meta-sep {
+  color: #D4D4D8;
+  font-weight: 300;
+}
+
+.avatar-box {
+  width: 52px;
+  height: 66px;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid #E4E4E7;
+  background: #FAFAFA;
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Sections — Uniform 1px split-color stroke */
+.section {
+  margin-bottom: 9px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  margin-bottom: 6px;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.section-title {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #18181B;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  margin-bottom: 4px;
+}
+
+.section-rule {
+  display: flex;
+  width: 100%;
+  height: 1px;
+  overflow: hidden;
+}
+
+.section-rule-dark {
+  width: 28px;
+  height: 1px;
+  background: #18181B;
+  flex-shrink: 0;
+}
+
+.section-rule-light {
+  flex: 1;
+  height: 1px;
+  background: #E4E4E7;
+}
+
+/* Numbered Lists */
+ol.clean-list {
+  list-style: none;
+  counter-reset: item;
+}
+
+ol.clean-list > li {
+  counter-increment: item;
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 2px;
+  text-align: left;
+}
+
+ol.clean-list > li:last-child {
+  margin-bottom: 0;
+}
+
+ol.clean-list > li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-size: 10.3px;
+  font-weight: 500;
+  color: #71717A;
+}
+
+/* Skills — 2-column CSS Grid */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  row-gap: 3px;
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+.skill-cat {
+  font-size: 11px;
+  font-weight: 600;
+  color: #18181B;
+  white-space: nowrap;
+}
+
+.skill-val {
+  color: #27272A;
+  text-align: left;
+}
+
+strong {
+  font-weight: 600;
+  color: #18181B;
+}
+
+/* Experience items */
+.exp-item {
+  margin-bottom: 5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.exp-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 2px;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.item-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.item-title {
+  font-size: 12.1px;
+  font-weight: 700;
+  color: #18181B;
+  letter-spacing: 0.01em;
+}
+
+.item-divider {
+  color: #D4D4D8;
+  font-weight: 300;
+  font-size: 11px;
+}
+
+.item-sub {
+  font-size: 11.1px;
+  color: #52525B;
+  font-weight: 400;
+}
+
+.item-link {
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-size: 10.2px;
+  color: #3F3F46;
+  text-decoration: none;
+  border-bottom: 1px solid #A1A1AA;
+  padding-bottom: 0px;
+  margin-left: 2px;
+}
+
+.item-date {
+  font-family: "SF Mono", "InputMono-Regular", ui-monospace, Menlo, Monaco, monospace;
+  font-size: 10.2px;
+  color: #71717A;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.exp-desc {
+  color: #27272A;
+  text-align: left;
+}
+
+/* Project items */
+.project-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.page2-start {
+  page-break-before: always;
+  break-before: page;
+}
+
+.page2-item {
+  margin-bottom: 10px;
+}
+
+.page2-item + .page2-item {
+  padding-top: 8px;
+  border-top: 1px solid #F4F4F5;
+}
+
+.project-meta-row {
+  margin-bottom: 2px;
+  color: #3F3F46;
+  text-align: left;
+}
+
+.tech-stack {
+  font-size: 10.9px;
+  color: #52525B;
+  margin-bottom: 3px;
+}
+
+.label {
+  font-weight: 600;
+  color: #18181B;
+}
+
+.project-outcome {
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #A1A1AA;
+  color: #27272A;
+  text-align: left;
+}
+
+/* Education */
+.edu-section {
+  margin-top: 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+}

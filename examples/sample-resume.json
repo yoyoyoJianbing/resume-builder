@@ -1,0 +1,145 @@
+{
+  "name": "林知远",
+  "meta": ["28岁", "本科", "6年开发经验"],
+  "contacts": ["13800001234", "linzhiyuan@example.com"],
+  "summary": [
+    "6 年 Web 与全栈开发经验，近 3 年专注 AI 应用与可视化工作台研发。长期负责复杂前端交互与异步任务系统，具备从需求拆解、架构设计、服务端开发到上线运维的独立交付能力。",
+    "熟悉 AI Agent 应用工程化：在实际项目中实现了多工具权限隔离、失败熔断、长对话上下文裁剪与摘要压缩、知识检索及自动化评测回归。",
+    "擅长复杂前端架构与 TypeScript 全栈：熟悉 React / Next.js / Vue 3、大规模画布渲染优化、Node.js 与 PostgreSQL 数据库设计，注重工程测试与线上稳定性。"
+  ],
+  "skills": [
+    {
+      "category": "AI 应用工程",
+      "items": "熟悉 Agent 工作流编排与状态管理（LangGraph、Vercel AI SDK）、Tool Calling、结构化输出、SSE 流式响应、上下文压缩与裁剪、自动化评测；了解 RAG、Embedding 与 MCP 协议。"
+    },
+    {
+      "category": "前端与交互",
+      "items": "熟练掌握 TypeScript、React、Next.js、Vue 3；熟悉 TanStack Query / Router、Zustand、Pinia、Tailwind CSS；擅长 React Flow 节点画布、Canvas 图形渲染、Web Worker 及长列表性能优化。"
+    },
+    {
+      "category": "全栈与后端",
+      "items": "熟悉 Node.js、Hono、NestJS、tRPC、Zod，PostgreSQL + Drizzle / Prisma ORM、Redis；掌握 REST API、SSE、WebSocket、BFF 代理层、Webhook 幂等与权限/计费建模。"
+    },
+    {
+      "category": "部署与工程化",
+      "items": "熟悉 Docker、Nginx、GitHub Actions CI/CD、对象存储与边缘部署；熟悉 Turborepo、Vite、Vitest、Biome、Git Flow；熟练使用 AI 辅助编程工具提升交付质量。"
+    },
+    {
+      "category": "多端开发",
+      "items": "具备 Electron 桌面端与跨端小程序（uni-app、Taro）上线经验，了解 React Native。"
+    }
+  ],
+  "experiences": [
+    {
+      "company": "星云智造科技有限公司",
+      "role": "高级全栈开发工程师",
+      "period": "2024.02 - 至今",
+      "bullets": [
+        "负责 AI 自动化工作台 FlowCraft 的前后端架构与核心模块开发，主导节点画布、Agent 编排引擎与异步任务调度系统落地。",
+        "主导 API 开放平台 PulseGateway 的 BFF 层设计与开发者控制台交付，支撑外部开发者自助充值、密钥管理与用量查询。"
+      ]
+    },
+    {
+      "company": "青禾数据科技有限公司",
+      "role": "资深前端开发工程师",
+      "period": "2021.08 - 2024.01",
+      "bullets": [
+        "担任低代码与协同白板平台 CloudBoard 核心前端开发，负责画布引擎性能治理、组件库建设与实时协同方案探索。",
+        "推动研发团队接入 Monorepo 与自动化回归测试，缩短发版回归周期。"
+      ]
+    },
+    {
+      "company": "蓝鲸网络科技有限公司",
+      "role": "前端开发工程师",
+      "period": "2020.07 - 2021.07",
+      "description": "负责在线教育平台 LiteClass 的 Web 端、移动端 H5 与多端小程序研发，配合后端完成认证、课程播放与营销活动上线。"
+    }
+  ],
+  "projects": [
+    {
+      "name": "FlowCraft · 可视化 AI 工作流与 Agent 平台",
+      "subtitle": "星云智造科技",
+      "url": "https://flowcraft.example.com",
+      "urlLabel": "flowcraft.example.com",
+      "period": "2024.03 - 至今",
+      "background": "面向内容与运营团队的可视化 Agent 编排工作台。用户通过对话或拖拽节点编排文档解析、图文生成与数据回写流程，支持长任务异步执行与人工确认。",
+      "techStack": "React 19、TypeScript、React Flow、TanStack Query / Router、Node.js、Hono、tRPC、Vercel AI SDK、PostgreSQL、Drizzle、Redis、Docker",
+      "bullets": [
+        "设计 **Agent 工具权限与防失控机制**：按只读/写入分级注册业务工具，限定单轮仅可操作当前选中范围，对重复调用与连续报错自动熔断；服务端产出结构化画布指令，前端执行后回写节点状态。",
+        "优化多轮对话上下文：请求前裁剪冗余的早期只读工具返回，超长对话自动将早期轮次摘要压缩并保留近期原文；实现项目级偏好记忆与业务模板按需加载。",
+        "搭建自动化评测回归脚本：结合规则校验（格式合法性、越权检查、依赖图完整性）与 LLM 评分验证改动效果，记录 Token 消耗与响应耗时，支持版本间对比。",
+        "基于 **Redis + 异步队列** 调度长耗时生成任务，通过 SSE 推送实时状态并支持断线快照恢复与任务取消；统一封装多家模型接口，支持用户加密配置自有 API Key 与账号级并发限流。",
+        "优化大规模画布渲染：重写框选逻辑减少拖拽期间 React 重渲染，保存改为增量 Patch 更新，解决百级节点画布拖动掉帧问题，并配套自动化帧率压测脚本。",
+        "完成用户认证、额度计费、**支付回调幂等**与管理后台建设，并基于 Electron 封装桌面客户端。"
+      ],
+      "outcome": "支撑团队内部及外部试用客户稳定运行，维护 **160+ 个自动化测试文件**，CI 强制执行类型检查与核心链路回归。"
+    },
+    {
+      "name": "PulseGateway · 统一模型 API 开放平台",
+      "subtitle": "星云智造科技",
+      "url": "https://api.flowcraft.example.com",
+      "urlLabel": "api.flowcraft.example.com",
+      "period": "2025.01 - 至今",
+      "background": "独立拆分的开发者 API 开放平台，提供账号注册、自助充值、API Key 管理、模型价格查询与调用日志导出服务。",
+      "techStack": "Next.js、React、TypeScript、Bun、Hono、PostgreSQL、Docker",
+      "bullets": [
+        "采用「Next.js 控制台 + **Hono BFF** + 底层路由网关」分层架构：中转、限流与按量计费复用网关，BFF 负责接口聚合与加密 Cookie 会话隔离，前端不接触上游渠道密钥。",
+        "打通主站 **OAuth2 单点登录**、人机验证与扫码充值链路；为邀请返利流程增加**并发锁、状态幂等与防刷上限**，防止并发重复发奖。",
+        "实现模型广场（多厂商筛选与分组最低价聚合）、API Key 自动分组策略以及用量日志多条件筛选导出。"
+      ],
+      "outcome": "已上线并迭代至 **1.4 版本**，与主站账号体系互通，支持外部开发者全自助接入调用。",
+      "pageBreakBefore": true
+    },
+    {
+      "name": "CloudBoard · 企业协同白板与表单工作台",
+      "subtitle": "青禾数据科技",
+      "period": "2022.03 - 2024.01",
+      "background": "面向产品与研发团队的在线画布与素材协作工作台，覆盖流程图绘制、文档卡片管理、素材库及多语言发布。",
+      "techStack": "React、TypeScript、Vite、React Flow、Zustand、TanStack Query、Node.js、Yjs、WebSocket",
+      "bullets": [
+        "负责工作台前端架构搭建，基于 **React Flow** 实现节点编排、连线对齐与预览面板，打通画布与素材库的数据复用，完成中英文双版本构建及 i18n 配置。",
+        "设计异步导出与渲染任务状态机，统一处理并发排队、失败重试与跨页同步；将高频轮询逻辑迁入 **Web Worker**，避免阻塞画布主线程拖拽与缩放。",
+        "结合 **TanStack Query** 乐观更新、缓存失效控制、虚拟列表、媒体懒加载与局部状态订阅优化性能，支撑单画布**百级图文节点**流畅操作。",
+        "基于 **Node.js + Yjs（CRDT）+ WebSocket** 完成多人实时协作原型，验证节点状态同步、冲突合并与在线光标广播。"
+      ],
+      "outcome": "长期支撑核心商业版本迭代，画布拖动帧率与大列表滚动卡顿反馈显著减少。"
+    },
+    {
+      "name": "BlockLab · 桌面端可视化编程工具",
+      "subtitle": "青禾数据科技",
+      "period": "2021.08 - 2022.02",
+      "techStack": "React、Electron、Canvas、WebSocket",
+      "bullets": [
+        "基于开源图形化编辑器二次开发 Web 端并用 **Electron** 打包桌面客户端，补全账号登录、作品保存与分享功能。",
+        "采用编辑器优先加载与模拟器按需启动；对高频设备回传事件做**节流与批量处理**、自动保存加防抖，避免高频数据触发整页重渲染。"
+      ]
+    },
+    {
+      "name": "LiteClass · 在线教学与课程播放平台",
+      "subtitle": "蓝鲸网络科技",
+      "period": "2021.02 - 2021.07",
+      "techStack": "Vue 3、TypeScript、Vite、Pinia、Element Plus",
+      "bullets": [
+        "独立完成 Web 端与移动端 H5 开发上线，接入公司 **SSO 统一认证**，按教师、学生角色实现菜单、路由与按钮级权限控制。",
+        "封装跨端复用的课程播放与断点续播模块；通过路由与播放器异步拆包、离开页面销毁实例及列表图片懒加载减小首屏资源体积。"
+      ]
+    },
+    {
+      "name": "快租帮 · 房屋租售跨端小程序",
+      "subtitle": "蓝鲸网络科技",
+      "period": "2020.07 - 2021.01",
+      "techStack": "uni-app、Vue、Vuex、Vant Weapp、微信/支付宝支付",
+      "bullets": [
+        "将原多端原生开发重构为 **uni-app** 一套代码发布微信、支付宝、QQ 三端；部分运营活动通过 web-view 接入 H5，支持随时热更新。",
+        "封装房源卡片等通用组件，列表改为分页按需加载与图片懒加载，**首屏打开耗时降低约 30%**；基于 Canvas 完成三端海报生成及支付分享流程。"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "华东理工大学",
+      "major": "软件工程（本科）",
+      "period": "2016.09 - 2020.06"
+    }
+  ]
+}
